@@ -1,0 +1,49 @@
+<!-- Copyright (c) Ice Tea Group LLC. Licensed under the MIT license. -->
+<Project Sdk="WPF-NT">
+  <!--
+    The PDF viewer demo on Android: the desktop demo's App.xaml and MainWindow.xaml (../PdfViewerDemo) hosted by a
+    WpfNtActivity of WPF NT's Android backend, with the PDFium build for Android (core/build/PdfViewer.Pdfium.targets). Opens
+    the bundled sample; the toolbar's Open button picks other files. Build and install (android workload, Android SDK,
+    and a WPF-NT package with the Android backend, packed by eng/WPF-NT/pack-sdk.sh with the android option):
+      dotnet build samples/PdfViewerDemo.Android -p:AndroidSdkDirectory=<sdk>
+      adb install -r samples/PdfViewerDemo.Android/bin/Debug/net10.0-android/org.wpfnt.pdfviewer-Signed.apk
+  -->
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>PdfViewerDemo</AssemblyName>
+    <RootNamespace>PdfViewerDemo</RootNamespace>
+    <ApplicationId>org.wpfnt.pdfviewer</ApplicationId>
+    <ApplicationTitle>PDF Viewer</ApplicationTitle>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Phones and the x64 emulator. -->
+    <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
+    <!-- A self-contained APK (no fast deployment): a plain `adb install` works. -->
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <!-- WPF uses reflection everywhere (XAML, bindings, resources): no trimming, no AOT (as WPF NT's Android sample). -->
+    <PublishTrimmed>false</PublishTrimmed>
+    <AndroidLinkMode>None</AndroidLinkMode>
+    <RunAOTCompilation>false</RunAOTCompilation>
+    <UseInterpreter>false</UseInterpreter>
+    <NoWarn>$(NoWarn);XA1006</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- WPF's Application and Window, not Android's. -->
+    <Using Remove="Android.App" />
+    <Using Remove="Android.Widget" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/WpfNt.PdfViewer/WpfNt.PdfViewer.csproj" />
+  </ItemGroup>
+  <!-- The desktop demo's application and window. -->
+  <ItemGroup>
+    <ApplicationDefinition Include="../PdfViewerDemo/App.xaml" Link="App.xaml" />
+    <Page Include="../PdfViewerDemo/MainWindow.xaml" Link="MainWindow.xaml" />
+    <Compile Include="../PdfViewerDemo/App.xaml.cs;../PdfViewerDemo/MainWindow.xaml.cs;../PdfViewerDemo/SampleFile.cs" LinkBase="Shared" />
+    <AndroidAsset Include="$(PdfViewerCoreRoot)samples/files/sample.pdf" Link="Assets/sample.pdf" />
+  </ItemGroup>
+</Project>

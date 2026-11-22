@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (c) Ice Tea Group LLC. Licensed under the MIT license. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application android:label="PDF Viewer" android:allowBackup="false" />
+  <!-- Links of documents open in the browser (Android 11+ package visibility). -->
+  <queries>
+    <intent>
+      <action android:name="android.intent.action.VIEW" />
+      <data android:scheme="https" />
+    </intent>
+  </queries>
+</manifest>

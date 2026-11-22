@@ -1,0 +1,104 @@
+# Copyright (c) Ice Tea Group LLC. Licensed under the MIT license.
+
+name: iOS
+
+# The iOS demo of the WPF NT viewer (samples/PdfViewerDemo.iOS) built for the simulator and run on an iPhone simulator: checks that the app
+# embeds the PDFium framework, that it starts and keeps running, and uploads screenshots and its log.
+#
+# Runs only when started by hand (Actions > iOS > Run workflow): macOS minutes cost 10x Linux minutes on private
+# repositories. It needs the WPF NT sources (wpf-nt of the same owner, a private repository) to pack the WPF-NT SDK with its
+# iOS backend: add a repository secret SIBLING_REPOS_TOKEN, a fine-grained token with read access to the contents of
+# wpf-nt and PdfViewer-NT.Core.
+on:
+  workflow_dispatch:
+
+jobs:
+  ios-simulator:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - name: Token
+        env:
+          TOKEN: ${{ secrets.SIBLING_REPOS_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::Add the repository secret SIBLING_REPOS_TOKEN (read access to ${{ github.repository_owner }}/wpf-nt and ${{ github.repository_owner }}/PdfViewer-NT.Core)"
+            exit 1
+          fi
+
+      # With the core/ submodule (PdfViewer-NT.Core, private for now: the token reads it).
+      - uses: actions/checkout@v4
+        with:
+          path: WPF-NT.PdfViewer
+          submodules: true
+          token: ${{ secrets.SIBLING_REPOS_TOKEN }}
+
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/wpf-nt
+          token: ${{ secrets.SIBLING_REPOS_TOKEN }}
+          path: wpf-nt
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      # The WPF-NT package the demo builds with (global.json: 0.1.0-dev, from ../wpf-nt/artifacts/packages), with the iOS
+      # backend compiled against the iOS reference assembly (as WPF NT's own package CI does).
+      - name: Pack WPF-NT
+        timeout-minutes: 45
+        working-directory: wpf-nt
+        run: |
+          eng/WPF-NT/make-prebuilt.sh "$RUNNER_TEMP/prebuilt-x64"
+          # The simulator build (iossimulator-arm64) uses the arm64 build of the WPF NT assemblies.
+          WPFNT_PLATFORM=arm64 eng/WPF-NT/make-prebuilt.sh "$RUNNER_TEMP/prebuilt-arm64"
+          eng/WPF-NT/pack-sdk.sh --x64 "$RUNNER_TEMP/prebuilt-x64" --arm64 "$RUNNER_TEMP/prebuilt-arm64" --ios-ref
+
+      # As winforms-nt's iOS workflow: the ios workload of the workload set 10.0.401 (Microsoft.iOS 26.5) and Xcode 26.5.
+      - name: Select Xcode
+        run: |
+          xcode=/Applications/Xcode_26.5.app
+          [ -d "$xcode" ] || xcode=$(ls -d /Applications/Xcode_26*.app | grep -iv beta | sort -V | tail -1)
+          echo "Using $xcode"
+          sudo xcode-select -s "$xcode/Contents/Developer"
+          sudo xcodebuild -runFirstLaunch || true
+          xcodebuild -version
+
+      - name: Install the iOS workload
+        timeout-minutes: 20
+        run: dotnet workload install ios --version 10.0.401
+
+      - name: Build the iOS demo (simulator)
+        timeout-minutes: 25
+        working-directory: WPF-NT.PdfViewer
+        run: |
+          dotnet build samples/PdfViewerDemo.iOS -c Debug -r iossimulator-arm64 -p:ValidateXcodeVersion=false
+          find samples/PdfViewerDemo.iOS/bin -name "*.app" -maxdepth 5 -type d
+
+      - name: Boot an iPhone simulator
+        timeout-minutes: 10
+        run: |
+          udid=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          runtimes = sorted((r for r in devices if "iOS" in r), key=lambda r: [int(x) for x in r.split("iOS-")[-1].split("-")])
+          for runtime in reversed(runtimes):
+              phones = [d for d in devices[runtime] if d["name"].startswith("iPhone")]
+              if phones:
+                  print(phones[-1]["udid"]); break')
+          echo "UDID=$udid" >> "$GITHUB_ENV"
+          xcrun simctl boot "$udid" || true
+          xcrun simctl bootstatus "$udid" -b
+
+      - name: Run the demo
+        timeout-minutes: 10
+        working-directory: WPF-NT.PdfViewer
+        run: tools/ios-simulator-run.sh "$UDID" samples/PdfViewerDemo.iOS/bin/Debug/net10.0-ios/iossimulator-arm64/PdfViewerDemo.app org.wpfnt.pdfviewer "$GITHUB_WORKSPACE/ios-run"
+
+      - name: Upload screenshots and log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-run
+          path: ios-run
+          if-no-files-found: warn

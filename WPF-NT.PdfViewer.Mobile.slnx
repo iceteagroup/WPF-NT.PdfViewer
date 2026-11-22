@@ -1,0 +1,16 @@
+<!-- Copyright (c) Ice Tea Group LLC. Licensed under the MIT license. -->
+<Solution>
+  <!-- The Android and iOS demos (android and ios workloads; iOS builds on macOS; a WPF-NT package with the Android and
+       iOS backends). The desktop solution is WPF-NT.PdfViewer.slnx. -->
+  <!-- The engine: the core/ submodule (PdfViewer-NT.Core). -->
+  <Folder Name="/core/">
+    <Project Path="core/src/PdfViewer.Core/PdfViewer.Core.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/WpfNt.PdfViewer/WpfNt.PdfViewer.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/PdfViewerDemo.Android/PdfViewerDemo.Android.csproj" />
+    <Project Path="samples/PdfViewerDemo.iOS/PdfViewerDemo.iOS.csproj" />
+  </Folder>
+</Solution>

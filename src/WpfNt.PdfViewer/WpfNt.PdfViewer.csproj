@@ -1,0 +1,37 @@
+<!-- Copyright (c) Ice Tea Group LLC. Licensed under the MIT license. -->
+<Project Sdk="WPF-NT">
+
+  <!--
+    The PDF viewer control of WPF NT: PdfViewer (toolbar, sidebar with thumbnails, outline, attachments and comments,
+    optional editing toolbar) and PdfPageView (the pages), on PdfViewer.Core (PDFium). Runs wherever WPF NT runs:
+    Windows, Linux, macOS, Android, iOS.
+  -->
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>WpfNt.PdfViewer</RootNamespace>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The engine, from the core/ submodule; the package carries PdfViewer.Core.dll. -->
+    <ProjectReference Include="$(PdfViewerCoreRoot)src/PdfViewer.Core/PdfViewer.Core.csproj" />
+  </ItemGroup>
+
+  <!--
+    The package: WpfNt.PdfViewer.nuspec (the control, PdfViewer.Core.dll, a PDFium dependency group per platform, the
+    iOS build files). The description, readme (README.md next to this file) and icon are here and in
+    Directory.Build.props.
+  -->
+  <PropertyGroup>
+    <Description>A PDF viewer control for WPF-NT on PDFium: toolbar with modes, thumbnails, outline, attachments, comments, search, form filling, annotations, signatures and redaction. Windows, Linux, macOS, Android and iOS.</Description>
+    <NuspecFile>WpfNt.PdfViewer.nuspec</NuspecFile>
+    <NuspecProperties>version=$(Version);config=$(Configuration);pdfium=$(PdfiumVersion);authors=$(Authors);description=$(Description);copyright=$(Copyright);projectUrl=$(PackageProjectUrl);repositoryUrl=$(RepositoryUrl);tags=$(PackageTags.Replace(';', ' '))</NuspecProperties>
+    <!-- NU5128: lib/net10.0 serves every platform; the Android and iOS groups only choose the PDFium package. -->
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+  </PropertyGroup>
+  <!-- The package readme: README.md with its relative paths made absolute (IceTeaGroup). -->
+  <Import Project="$(PdfViewerCoreRoot)build/PdfViewer.PackageReadme.targets" />
+</Project>

@@ -1,0 +1,21 @@
+<!-- Copyright (c) Ice Tea Group LLC. Licensed under the MIT license. -->
+<Project Sdk="WPF-NT">
+  <!--
+    The WPF NT PDF viewer in a window: dotnet run [file.pdf]. Without a file it opens core/samples/files/sample.pdf.
+    the argument snapshot (with two dashes) and a folder renders headless (no display): opens the sample, uses the toolbars, the sidebar
+    panels and the editing tools, saves PNGs of the window to the folder and exits with 0 when they show what they should.
+  -->
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <StartupObject>PdfViewerDemo.Program</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/WpfNt.PdfViewer/WpfNt.PdfViewer.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="$(PdfViewerCoreRoot)samples/files/sample.pdf" Link="sample.pdf" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

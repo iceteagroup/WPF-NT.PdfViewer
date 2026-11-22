@@ -1,0 +1,45 @@
+<!-- Copyright (c) Ice Tea Group LLC. Licensed under the MIT license. -->
+<Project Sdk="WPF-NT">
+  <!--
+    The PDF viewer demo on iOS and iPadOS: the desktop demo's App.xaml and MainWindow.xaml (../PdfViewerDemo) hosted by a
+    WpfNtAppDelegate of WPF NT's iOS backend, with the PDFium framework for iOS (core/build/PdfViewer.Pdfium.targets). Opens
+    the bundled sample. Build on macOS (Xcode, the ios workload):
+      dotnet build samples/PdfViewerDemo.iOS -r iossimulator-arm64
+      xcrun simctl install booted samples/PdfViewerDemo.iOS/bin/Debug/net10.0-ios/iossimulator-arm64/PdfViewerDemo.app
+      xcrun simctl launch booted org.wpfnt.pdfviewer
+    On Linux, tools/ios-compile-check.sh type-checks this code against the iOS reference assembly.
+  -->
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <TargetFramework>net10.0-ios</TargetFramework>
+    <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>PdfViewerDemo</AssemblyName>
+    <RootNamespace>PdfViewerDemo</RootNamespace>
+    <!-- UIApplication.Main, not the Main the markup compiler generates for the ApplicationDefinition (App). -->
+    <StartupObject>PdfViewerDemo.AppDelegate</StartupObject>
+    <ApplicationId>org.wpfnt.pdfviewer</ApplicationId>
+    <ApplicationTitle>PDF Viewer</ApplicationTitle>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <NoWarn>$(NoWarn);CA1422</NoWarn>
+    <!-- The Xcode installed may be newer or older than the one the iOS packs were built with. -->
+    <ValidateXcodeVersion>false</ValidateXcodeVersion>
+  </PropertyGroup>
+  <!-- The simulator: signed ad hoc (no certificate needed). -->
+  <PropertyGroup Condition="$(RuntimeIdentifier.StartsWith('iossimulator'))">
+    <CodesignKey>-</CodesignKey>
+    <CodesignRequireProvisioningProfile>false</CodesignRequireProvisioningProfile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/WpfNt.PdfViewer/WpfNt.PdfViewer.csproj" />
+  </ItemGroup>
+  <!-- The desktop demo's application and window. -->
+  <ItemGroup>
+    <ApplicationDefinition Include="../PdfViewerDemo/App.xaml" Link="App.xaml" />
+    <Page Include="../PdfViewerDemo/MainWindow.xaml" Link="MainWindow.xaml" />
+    <Compile Include="../PdfViewerDemo/App.xaml.cs;../PdfViewerDemo/MainWindow.xaml.cs;../PdfViewerDemo/SampleFile.cs" LinkBase="Shared" />
+    <BundleResource Include="$(PdfViewerCoreRoot)samples/files/sample.pdf" Link="sample.pdf" />
+  </ItemGroup>
+</Project>
