@@ -1,9 +1,9 @@
 # WPF-NT.PdfViewer
 
 A PDF viewer control for [WPF NT](https://github.com/IceTeaGroup/wpf-nt) (WPF on Linux, macOS, Windows, Android and
-iOS), built on [PDFium](https://pdfium.googlesource.com/pdfium/) through the `bblanchon.PDFium` packages. The same
+iOS), built on [PDFium](https://pdfium.googlesource.com/pdfium/) through the bblanchon.PDFium packages. The same
 viewer for WinForms-NT is in [WinForms-NT.PdfViewer](https://github.com/IceTeaGroup/WinForms-NT.PdfViewer); both share
-the engine, `PdfViewer.Core`, from [PdfViewer-NT.Core](https://github.com/IceTeaGroup/PdfViewer-NT.Core) (the `core/` submodule).
+the engine, PdfViewer.Core, from [PdfViewer-NT.Core](https://github.com/IceTeaGroup/PdfViewer-NT.Core) (the core/ submodule).
 
 It is the PDF viewer used in [WPF-NT](https://wpf-nt.org).
 
@@ -53,19 +53,19 @@ Viewer.Open("document.pdf");     // asks for the password of encrypted files
 
 | Member | |
 |---|---|
-| `Open(path)`, `Open(stream)`, `SetDocument(document)`, `Close()` | Opens a document (the file is read into memory) |
-| `Save()`, `SaveAs()`, `SaveTo(path)` | Saves form values, annotations and edits |
-| `Print()` | Prints with `PrintDialog` and a paginator of rendered pages |
-| `Modes`, `Features`, `TabStyle` | Dependency properties: the tabs, the parts shown, text or icon tabs |
-| `ShowToolbar`, `ShowSidebar`, `AllowEditing` | Dependency properties: the bar, the sidebar, editing (false: a pure viewer) |
-| `ToolbarItems`, `CustomModes` | The application's buttons and modes, from XAML |
-| `Toolbar`, `Theme`, `Icons`, `Strings` | The options, colors, icons and texts, from code (shared with the WinForms viewer) |
-| `Search(text, matchCase, wholeWord)`, `ShowSearch`, `SidebarPanel` | Search; the panel shown |
-| `LinkClicked`, `DocumentChanged`, `DocumentTitleChanged` | Events |
-| `Controller` | The `PdfViewController`: zoom, layout, rotation, mode, tool, search, selection, navigation, undo, redaction... |
-| `Document` | The `PdfDocument`: pages, text, outline, attachments, annotations, form, editing, `Save` |
+| Open(path), Open(stream), SetDocument(document), Close() | Opens a document (the file is read into memory) |
+| Save(), SaveAs(), SaveTo(path) | Saves form values, annotations and edits |
+| Print() | Prints with PrintDialog and a paginator of rendered pages |
+| Modes, Features, TabStyle | Dependency properties: the tabs, the parts shown, text or icon tabs |
+| ShowToolbar, ShowSidebar, AllowEditing | Dependency properties: the bar, the sidebar, editing (false: a pure viewer) |
+| ToolbarItems, CustomModes | The application's buttons and modes, from XAML |
+| Toolbar, Theme, Icons, Strings | The options, colors, icons and texts, from code (shared with the WinForms viewer) |
+| Search(text, matchCase, wholeWord), ShowSearch, SidebarPanel | Search; the panel shown |
+| LinkClicked, DocumentChanged, DocumentTitleChanged | Events |
+| Controller | The PdfViewController: zoom, layout, rotation, mode, tool, search, selection, navigation, undo, redaction... |
+| Document | The PdfDocument: pages, text, outline, attachments, annotations, form, editing, Save |
 
-`ShowEditToolbar` still works: true offers every mode (the default), false none.
+ShowEditToolbar still works: true offers every mode (the default), false none.
 
 ### Configuring the toolbar
 
@@ -88,7 +88,7 @@ In XAML: the modes and the parts of the viewer, the application's buttons (with 
 </pdf:PdfViewer>
 ```
 
-In code, through `Toolbar` (the same `PdfToolbarOptions` as the WinForms viewer's):
+In code, through Toolbar (the same PdfToolbarOptions as the WinForms viewer's):
 
 ```csharp
 Viewer.Toolbar.Modes = PdfModes.Annotate | PdfModes.Redact;            // PdfModes.None: no tabs
@@ -108,7 +108,7 @@ Viewer.Controller.Mode = PdfViewerMode.Annotate;                       // or Set
 ### Colors, icons and texts
 
 The colors start light or dark after the WPF NT theme. Change any of them in code, or define brushes with the keys of
-`PdfViewerBrushes` (`PdfViewer.Accent`, `PdfViewer.Background`, `PdfViewer.Canvas`...) in the application's or the
+PdfViewerBrushes (PdfViewer.Accent, PdfViewer.Background, PdfViewer.Canvas...) in the application's or the
 window's resources: they win over the theme.
 
 ```csharp
@@ -125,19 +125,19 @@ Viewer.Strings["Mode.Annotate"] = "Kommentieren";                     // or Stri
 </Application.Resources>
 ```
 
-Icons are SVG path data on a 24×24 grid (stroked, or filled with `PdfIconPaint.Fill`; layers may have a fixed color);
-`PdfViewerStrings.English` lists every text key.
+Icons are SVG path data on a 24×24 grid (stroked, or filled with PdfIconPaint.Fill; layers may have a fixed color);
+PdfViewerStrings.English lists every text key.
 
-The engine can be used without the control (`PdfEngine` namespace): `PdfDocument.Load`, `PdfRenderer.Render`,
-`PdfPage.GetText`, `PdfPage.AddMarkup`, `PdfPage.Redact`, `PdfDocument.Save`...
+The engine can be used without the control (PdfEngine namespace): PdfDocument.Load, PdfRenderer.Render,
+PdfPage.GetText, PdfPage.AddMarkup, PdfPage.Redact, PdfDocument.Save...
 
 <p><img src="docs/images/android-view.png" width="260" alt="The demo on Android, phone layout"> <img src="docs/images/android-modes.png" width="260" alt="The mode menu on Android"></p>
 
 ## Building
 
-The library and the demo use the `WPF-NT` project SDK (version in `global.json`). `NuGet.config` takes it from the
-local feed of a WPF NT checkout next to this one (`../wpf-nt/artifacts/packages`, written by
-`eng/WPF-NT/make-prebuilt.sh` and `eng/WPF-NT/pack-sdk.sh`); a published version from GitHub Packages works too.
+The library and the demo use the WPF-NT project SDK (version in global.json). NuGet.config takes it from the
+local feed of a WPF NT checkout next to this one (../wpf-nt/artifacts/packages, written by
+eng/WPF-NT/make-prebuilt.sh and eng/WPF-NT/pack-sdk.sh); a published version from GitHub Packages works too.
 
 ```bash
 git clone https://github.com/IceTeaGroup/wpf-nt
@@ -150,19 +150,19 @@ dotnet run --project samples/PdfViewerDemo [file.pdf]
 dotnet pack src/WpfNt.PdfViewer -c Release   # the package (WpfNt.PdfViewer.nuspec)
 ```
 
-The engine is the `core/` submodule ([PdfViewer-NT.Core](https://github.com/IceTeaGroup/PdfViewer-NT.Core)): clone with `--recursive`, or run
-`git submodule update --init` in an existing checkout. To move to the latest engine: `git submodule update --remote
-core`, then commit `core`.
+The engine is the core/ submodule ([PdfViewer-NT.Core](https://github.com/IceTeaGroup/PdfViewer-NT.Core)): clone with --recursive, or run
+git submodule update --init in an existing checkout. To move to the latest engine: git submodule update --remote
+core, then commit core.
 
-PDFium comes from `bblanchon.PDFium.Win32`, `.Linux` and `.macOS` for desktop applications, `bblanchon.PDFium.Android`
-and `bblanchon.PDFium.iOS` for mobile ones. The package carries the control and `PdfViewer.Core.dll`, and has a
+PDFium comes from bblanchon.PDFium.Win32, .Linux and .macOS for desktop applications, bblanchon.PDFium.Android
+and bblanchon.PDFium.iOS for mobile ones. The package carries the control and PdfViewer.Core.dll, and has a
 dependency group per platform, so that each application gets the PDFium build of its platform (an Android application
 must not get the Linux one); in iOS applications its build files embed the PDFium framework.
 
 ### Android and iOS
 
-`WPF-NT.PdfViewer.Mobile.slnx` holds the Android and iOS demos (`samples/PdfViewerDemo.Android`,
-`samples/PdfViewerDemo.iOS`): the desktop demo's `App.xaml` and `MainWindow.xaml` hosted by WPF NT's Android and iOS
+WPF-NT.PdfViewer.Mobile.slnx holds the Android and iOS demos (samples/PdfViewerDemo.Android,
+samples/PdfViewerDemo.iOS): the desktop demo's App.xaml and MainWindow.xaml hosted by WPF NT's Android and iOS
 backends, opening a copy of the bundled sample. They need a WPF-NT package with those backends, and with the arm64
 build of WPF NT for phones (arm64 RIDs take it; a package without it falls back to the x64 build, which is what the
 emulator run below used):
@@ -182,26 +182,26 @@ dotnet build samples/PdfViewerDemo.iOS -r iossimulator-arm64               # mac
 tools/ios-compile-check.sh                                                  # any OS: type-checks the iOS code
 ```
 
-`.github/workflows/ios.yml` (started by hand: Actions > iOS > Run workflow) packs WPF-NT on a macOS runner, builds the iOS
+.github/workflows/ios.yml (started by hand: Actions > iOS > Run workflow) packs WPF-NT on a macOS runner, builds the iOS
 demo, checks that the app embeds the PDFium framework, runs it on an iPhone simulator and uploads screenshots and its
-log. It reads IceTeaGroup/wpf-nt and the core/ submodule (private): add a repository secret `SIBLING_REPOS_TOKEN` with
+log. It reads IceTeaGroup/wpf-nt and the core/ submodule (private): add a repository secret SIBLING\_REPOS\_TOKEN with
 read access to the contents of IceTeaGroup/wpf-nt and IceTeaGroup/PdfViewer-NT.Core.
 
-The demos reference the projects, not the package: `core/build/PdfViewer.Pdfium.targets` (imported by
-`Directory.Build.targets`) gives them the PDFium build of their platform. Applications using the package need nothing.
+The demos reference the projects, not the package: core/build/PdfViewer.Pdfium.targets (imported by
+Directory.Build.targets) gives them the PDFium build of their platform. Applications using the package need nothing.
 
-`WPF-NT.PdfViewer.slnx` holds the library, the engine and its tests (from `core/`) and the demo: open it in Visual Studio (17.13 or later) or Rider, or `dotnet build WPF-NT.PdfViewer.slnx` / `dotnet test WPF-NT.PdfViewer.slnx`.
+WPF-NT.PdfViewer.slnx holds the library, the engine and its tests (from core/) and the demo: open it in Visual Studio (17.13 or later) or Rider, or dotnet build WPF-NT.PdfViewer.slnx / dotnet test WPF-NT.PdfViewer.slnx.
 
 ## Layout
 
 | Path | |
 |---|---|
-| `core` | The engine, the [PdfViewer-NT.Core](https://github.com/IceTeaGroup/PdfViewer-NT.Core) submodule (shared with WinForms-NT.PdfViewer): `src/PdfViewer.Core` (PDFium bindings, document model, tile rendering, view controller), its tests, `samples/files/sample.pdf`, the PDFium build files, the docs |
-| `src/WpfNt.PdfViewer` | The control: `PdfViewer` (XAML; its chrome in `PdfViewer.Chrome.cs`), chrome controls (icons, buttons, zoom slider), `PdfPageView`, dialogs, sidebar items, print paginator |
-| `samples/PdfViewerDemo` | A window with the viewer; `--snapshot <folder>` runs it headless (its window is shared with the mobile demos) |
-| `samples/PdfViewerDemo.Android`, `samples/PdfViewerDemo.iOS` | The demo on Android and iOS |
-| `src/WpfNt.PdfViewer/WpfNt.PdfViewer.nuspec` | The package: the control, `PdfViewer.Core.dll`, a PDFium dependency group per platform |
-| `tools/ios-compile-check.sh` | Type-checks the iOS demo without macOS |
+| core | The engine, the [PdfViewer-NT.Core](https://github.com/IceTeaGroup/PdfViewer-NT.Core) submodule (shared with WinForms-NT.PdfViewer): src/PdfViewer.Core (PDFium bindings, document model, tile rendering, view controller), its tests, samples/files/sample.pdf, the PDFium build files, the docs |
+| src/WpfNt.PdfViewer | The control: PdfViewer (XAML; its chrome in PdfViewer.Chrome.cs), chrome controls (icons, buttons, zoom slider), PdfPageView, dialogs, sidebar items, print paginator |
+| samples/PdfViewerDemo | A window with the viewer; --snapshot &lt;folder&gt; runs it headless (its window is shared with the mobile demos) |
+| samples/PdfViewerDemo.Android, samples/PdfViewerDemo.iOS | The demo on Android and iOS |
+| src/WpfNt.PdfViewer/WpfNt.PdfViewer.nuspec | The package: the control, PdfViewer.Core.dll, a PDFium dependency group per platform |
+| tools/ios-compile-check.sh | Type-checks the iOS demo without macOS |
 
 [ARCHITECTURE.md](https://github.com/IceTeaGroup/PdfViewer-NT.Core/blob/main/docs/ARCHITECTURE.md) (in PdfViewer-NT.Core) explains how it works.
 
@@ -209,20 +209,20 @@ The demos reference the projects, not the package: `core/build/PdfViewer.Pdfium.
 
 Verified on Linux with WPF NT's headless platform: every mode and its tool row, every panel, the menu, search, form
 filling, the editing tools, redaction, saving, a configured toolbar, the dark theme, the phone layout, and real mouse
-and keyboard input, with screenshots (`tools/snapshot.sh`). Android: the demo's APK builds (Debug and Release) and runs
+and keyboard input, with screenshots (tools/snapshot.sh). Android: the demo's APK builds (Debug and Release) and runs
 on an Android 14 emulator (x86_64, software emulation): pages rendered sharp, a tap on a form field opens the on-screen
 keyboard and scrolls the field above it, typed text and Backspace reach the field, a finger draws with the ink tool.
 Not yet run on a phone. iOS: the demo's code is type-checked against the iOS reference assembly and WPF NT's iOS backend, and the PDFium
 frameworks were checked (dynamic libraries for the device and both simulators, every function the engine binds, the
-install name the engine loads); the app has not been built on macOS yet (`.github/workflows/ios.yml` does it, once its token secret is set). Not yet
+install name the engine loads); the app has not been built on macOS yet (.github/workflows/ios.yml does it, once its token secret is set). Not yet
 run on a real desktop display.
 Touch, pinch, the on-screen keyboard and the dialogs are written but untested. Printing builds the job, but WPF NT's
-`System.Printing` does not print yet. Digital (certificate) signatures are planned, not done: see
+System.Printing does not print yet. Digital (certificate) signatures are planned, not done: see
 [EDITING.md](https://github.com/IceTeaGroup/PdfViewer-NT.Core/blob/main/docs/EDITING.md).
 
-WPF NT issues worked around here: `GridView` column headers fail off Windows (the attachments panel uses a `ListBox`), and the
-space bar raises no `TextInput` (the view types the space into form fields itself). Off Windows WPF NT has no
-`MessageBox` or file dialogs, so the viewer has its own.
+WPF NT issues worked around here: GridView column headers fail off Windows (the attachments panel uses a ListBox), and the
+space bar raises no TextInput (the view types the space into form fields itself). Off Windows WPF NT has no
+MessageBox or file dialogs, so the viewer has its own.
 
 ## Code of conduct
 
@@ -231,7 +231,7 @@ This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md).
 ## License
 
 MIT, Copyright (c) Ice Tea Group LLC: see [LICENSE.txt](LICENSE.txt). PDFium (BSD-3-Clause and Apache-2.0) and the
-`bblanchon.PDFium` packages (Apache-2.0): see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+bblanchon.PDFium packages (Apache-2.0): see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## Authors
 
