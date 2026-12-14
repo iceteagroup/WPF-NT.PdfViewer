@@ -74,10 +74,10 @@ The same control on Android and iOS: the mode tabs become a drop-down and the to
 
 - [Documentation and samples](../../README.md): configuration, the engine, building for Android and iOS
 - [WPF-NT](https://wpf-nt.org): WPF on every platform
-- The same viewer for WinForms-NT: [WinFormsNT.PdfViewer](https://github.com/IceTeaGroup/WinForms-NT.PdfViewer)
+- The same viewer for WinForms-NT: [WinFormsNT.PdfViewer](https://github.com/iceteagroup/WinForms-NT.PdfViewer)
 - The engine underneath comes with the package (`PdfViewer.Core.dll`, the `PdfEngine` namespace) and works without the
   control too: load, render, extract text, fill forms, annotate, redact and save. Its source:
-  [PdfViewer-NT.Core](https://github.com/IceTeaGroup/PdfViewer-NT.Core)
+  [PdfViewer-NT.Core](https://github.com/iceteagroup/PdfViewer-NT.Core)
 
 PDFium (BSD-3-Clause and Apache-2.0) and the `bblanchon.PDFium` packages (Apache-2.0) keep their own licenses.
 

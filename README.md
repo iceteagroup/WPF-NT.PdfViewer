@@ -1,9 +1,9 @@
 # WPF-NT.PdfViewer
 
-A PDF viewer control for [WPF NT](https://github.com/IceTeaGroup/wpf-nt) (WPF on Linux, macOS, Windows, Android and
+A PDF viewer control for [WPF NT](https://github.com/iceteagroup/WPF-NT) (WPF on Linux, macOS, Windows, Android and
 iOS), built on [PDFium](https://pdfium.googlesource.com/pdfium/) through the bblanchon.PDFium packages. The same
-viewer for WinForms-NT is in [WinForms-NT.PdfViewer](https://github.com/IceTeaGroup/WinForms-NT.PdfViewer); both share
-the engine, PdfViewer.Core, from [PdfViewer-NT.Core](https://github.com/IceTeaGroup/PdfViewer-NT.Core) (the core/ submodule).
+viewer for WinForms-NT is in [WinForms-NT.PdfViewer](https://github.com/iceteagroup/WinForms-NT.PdfViewer); both share
+the engine, PdfViewer.Core, from [PdfViewer-NT.Core](https://github.com/iceteagroup/PdfViewer-NT.Core) (the core/ submodule).
 
 It is the PDF viewer used in [WPF-NT](https://wpf-nt.org).
 
@@ -17,7 +17,7 @@ It is the PDF viewer used in [WPF-NT](https://wpf-nt.org).
 - **Modes**: only the active mode shows its tool row. Annotate: highlight, underline, strikeout, drawing, typed text
   (inline editor), sticky notes, color, thickness or font size, undo, redo, delete. Fill & Sign: form field
   highlighting, signatures (drawn on a pad or typed), stamps (APPROVED, DRAFT, CONFIDENTIAL... or custom), text.
-  Redact: mark areas or text, then apply (the content is removed, not covered). See [EDITING.md](https://github.com/IceTeaGroup/PdfViewer-NT.Core/blob/main/docs/EDITING.md).
+  Redact: mark areas or text, then apply (the content is removed, not covered). See [EDITING.md](https://github.com/iceteagroup/PdfViewer-NT.Core/blob/main/docs/EDITING.md).
 - **Menu**: open, save, save as, print; page layout (single page, continuous, two pages, two pages continuous, cover
   page); rotate; flatten annotations; document properties.
 - **Sidebar**: page thumbnails, the outline, attachments (document attachments and file attachment annotations: open,
@@ -140,9 +140,9 @@ local feed of a WPF NT checkout next to this one (../wpf-nt/artifacts/packages, 
 eng/WPF-NT/make-prebuilt.sh and eng/WPF-NT/pack-sdk.sh); a published version from GitHub Packages works too.
 
 ```bash
-git clone https://github.com/IceTeaGroup/wpf-nt
+git clone https://github.com/iceteagroup/wpf-nt
 (cd wpf-nt && eng/WPF-NT/make-prebuilt.sh /tmp/prebuilt-x64 && eng/WPF-NT/pack-sdk.sh --x64 /tmp/prebuilt-x64)
-git clone --recursive https://github.com/IceTeaGroup/WPF-NT.PdfViewer
+git clone --recursive https://github.com/iceteagroup/WPF-NT.PdfViewer
 cd WPF-NT.PdfViewer
 dotnet test core/tests/PdfViewer.Tests   # the engine and the view controller (34 tests)
 tools/snapshot.sh                        # the demo, headless: drives the viewer, checks, writes PNGs
@@ -150,7 +150,7 @@ dotnet run --project samples/PdfViewerDemo [file.pdf]
 dotnet pack src/WpfNt.PdfViewer -c Release   # the package (WpfNt.PdfViewer.nuspec)
 ```
 
-The engine is the core/ submodule ([PdfViewer-NT.Core](https://github.com/IceTeaGroup/PdfViewer-NT.Core)): clone with --recursive, or run
+The engine is the core/ submodule ([PdfViewer-NT.Core](https://github.com/iceteagroup/PdfViewer-NT.Core)): clone with --recursive, or run
 git submodule update --init in an existing checkout. To move to the latest engine: git submodule update --remote
 core, then commit core.
 
@@ -184,8 +184,8 @@ tools/ios-compile-check.sh                                                  # an
 
 .github/workflows/ios.yml (started by hand: Actions > iOS > Run workflow) packs WPF-NT on a macOS runner, builds the iOS
 demo, checks that the app embeds the PDFium framework, runs it on an iPhone simulator and uploads screenshots and its
-log. It reads IceTeaGroup/wpf-nt and the core/ submodule (private): add a repository secret SIBLING\_REPOS\_TOKEN with
-read access to the contents of IceTeaGroup/wpf-nt and IceTeaGroup/PdfViewer-NT.Core.
+log. It reads iceteagroup/WPF-NT and the core/ submodule (private): add a repository secret SIBLING\_REPOS\_TOKEN with
+read access to the contents of iceteagroup/WPF-NT and iceteagroup/PdfViewer-NT.Core.
 
 The demos reference the projects, not the package: core/build/PdfViewer.Pdfium.targets (imported by
 Directory.Build.targets) gives them the PDFium build of their platform. Applications using the package need nothing.
@@ -196,14 +196,14 @@ WPF-NT.PdfViewer.slnx holds the library, the engine and its tests (from core/) a
 
 | Path | |
 |---|---|
-| core | The engine, the [PdfViewer-NT.Core](https://github.com/IceTeaGroup/PdfViewer-NT.Core) submodule (shared with WinForms-NT.PdfViewer): src/PdfViewer.Core (PDFium bindings, document model, tile rendering, view controller), its tests, samples/files/sample.pdf, the PDFium build files, the docs |
+| core | The engine, the [PdfViewer-NT.Core](https://github.com/iceteagroup/PdfViewer-NT.Core) submodule (shared with WinForms-NT.PdfViewer): src/PdfViewer.Core (PDFium bindings, document model, tile rendering, view controller), its tests, samples/files/sample.pdf, the PDFium build files, the docs |
 | src/WpfNt.PdfViewer | The control: PdfViewer (XAML; its chrome in PdfViewer.Chrome.cs), chrome controls (icons, buttons, zoom slider), PdfPageView, dialogs, sidebar items, print paginator |
 | samples/PdfViewerDemo | A window with the viewer; --snapshot &lt;folder&gt; runs it headless (its window is shared with the mobile demos) |
 | samples/PdfViewerDemo.Android, samples/PdfViewerDemo.iOS | The demo on Android and iOS |
 | src/WpfNt.PdfViewer/WpfNt.PdfViewer.nuspec | The package: the control, PdfViewer.Core.dll, a PDFium dependency group per platform |
 | tools/ios-compile-check.sh | Type-checks the iOS demo without macOS |
 
-[ARCHITECTURE.md](https://github.com/IceTeaGroup/PdfViewer-NT.Core/blob/main/docs/ARCHITECTURE.md) (in PdfViewer-NT.Core) explains how it works.
+[ARCHITECTURE.md](https://github.com/iceteagroup/PdfViewer-NT.Core/blob/main/docs/ARCHITECTURE.md) (in PdfViewer-NT.Core) explains how it works.
 
 ## Status
 
@@ -218,7 +218,7 @@ install name the engine loads); the app has not been built on macOS yet (.github
 run on a real desktop display.
 Touch, pinch, the on-screen keyboard and the dialogs are written but untested. Printing builds the job, but WPF NT's
 System.Printing does not print yet. Digital (certificate) signatures are planned, not done: see
-[EDITING.md](https://github.com/IceTeaGroup/PdfViewer-NT.Core/blob/main/docs/EDITING.md).
+[EDITING.md](https://github.com/iceteagroup/PdfViewer-NT.Core/blob/main/docs/EDITING.md).
 
 WPF NT issues worked around here: GridView column headers fail off Windows (the attachments panel uses a ListBox), and the
 space bar raises no TextInput (the view types the space into form fields itself). Off Windows WPF NT has no
@@ -228,11 +228,6 @@ MessageBox or file dialogs, so the viewer has its own.
 
 This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md).
 
-## License
-
-MIT, Copyright (c) Ice Tea Group LLC: see [LICENSE.txt](LICENSE.txt). PDFium (BSD-3-Clause and Apache-2.0) and the
-bblanchon.PDFium packages (Apache-2.0): see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
-
 ## The NT family
 
 | Project | What it is | Website | Source |
@@ -240,16 +235,23 @@ bblanchon.PDFium packages (Apache-2.0): see [THIRD-PARTY-NOTICES.md](THIRD-PARTY
 | SystemDrawing-NT | System.Drawing, fully managed: the drawing engine under the other three | [system-drawing.org](https://system-drawing.org) | [iceteagrouplab/System.Drawing.Managed](https://github.com/iceteagrouplab/System.Drawing.Managed) |
 | WinForms-NT | Windows Forms on every platform | [winforms-nt.org](https://winforms-nt.org) | [iceteagroup/WinForms-NT](https://github.com/iceteagroup/WinForms-NT) |
 | WPF-NT | WPF on every platform | [wpf-nt.org](https://wpf-nt.org) | [iceteagroup/WPF-NT](https://github.com/iceteagroup/WPF-NT) |
-| MAUI-NT | .NET MAUI on every platform, every control drawn | [maui-nt.org](https://maui-nt.org) | [lucapivato/MAUI-NT](https://github.com/lucapivato/MAUI-NT) |
+| MAUI-NT | .NET MAUI on every platform, every control drawn | [maui-nt.org](https://maui-nt.org) | [iceteagroup/MAUI-NT](https://github.com/iceteagroup/MAUI-NT) |
 
-Tools: the visual designers [WinForms-NT-Designer](https://github.com/iceteagroup/WinForms-NT-Designer) and
-[WPF-NT-Designer](https://github.com/iceteagroup/WPF-NT-Designer), and the PDF viewers
-[WinForms-NT.PdfViewer](https://github.com/iceteagroup/WinForms-NT.PdfViewer) and
-[WPF-NT.PdfViewer](https://github.com/iceteagroup/WPF-NT.PdfViewer).
+Tools for each framework:
+
+| | WinForms-NT | WPF-NT | MAUI-NT |
+|---|---|---|---|
+| Visual designer | [WinForms-NT-Designer](https://github.com/iceteagroup/WinForms-NT-Designer) | [WPF-NT-Designer](https://github.com/iceteagroup/WPF-NT-Designer) | [MAUI-NT-Designer](https://github.com/iceteagroup/MAUI-NT-Designer) |
+| PDF viewer | [WinForms-NT.PdfViewer](https://github.com/iceteagroup/WinForms-NT.PdfViewer) | **WPF-NT.PdfViewer** (this repository) | [MAUI-NT.PdfViewer](https://github.com/iceteagroup/MAUI-NT.PdfViewer) |
+
+Benchmarks of the drawing engine: [SDM-Benchmarks](https://github.com/iceteagroup/SDM-Benchmarks).
 
 ## Authors
 
 Created by **Gianluca Pivato** ([Ice Tea Group](https://iceteagroup.com)), developed together with **Claude**
 (Anthropic's AI model). See [AUTHORS.md](AUTHORS.md).
 
-Copyright (c) Ice Tea Group LLC. MIT license ([LICENSE.txt](LICENSE.txt)).
+## License
+
+MIT, Copyright (c) Ice Tea Group LLC: see [LICENSE.txt](LICENSE.txt). PDFium (BSD-3-Clause and Apache-2.0) and the
+bblanchon.PDFium packages (Apache-2.0): see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
