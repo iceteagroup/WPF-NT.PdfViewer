@@ -7,9 +7,9 @@
 # repository variable NUGET_USER is the nuget.org account that owns the policy. Every NT repository publishes to
 # nuget.org from a publish.yml of this shape.
 #
-# The build uses the IceTeaGroup.WPF-NT project SDK from nuget.org: the wpf-nt-version input, else the newest IceTeaGroup.WPF-NT on nuget.org,
-# prereleases and unlisted versions included, written into global.json for the run (the committed 0.1.0-dev is a local
-# build). WPF-NT is not a dependency of the package: applications get it from their own SDK.
+# The build uses the IceTeaGroup.WPF-NT package from nuget.org (NuGet.config has nuget.org only): the wpf-nt-version
+# input, else the newest IceTeaGroup.WPF-NT on nuget.org, prereleases and unlisted versions included, passed as
+# WpfNtVersion. WPF-NT is not a dependency of the package: applications reference their own.
 # The core/ submodule (PdfViewer-NT.Core) is public: the checkout needs no token.
 #
 # Runs by hand (Actions > Publish > Run workflow) or on a pushed version tag; branch pushes start nothing. A tag push
@@ -89,29 +89,11 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "WPF-NT $version"
 
-      # nuget.org only (NuGet.config's local source is the sibling checkout of local development, absent here), and the
-      # WPF-NT SDK version of this run in global.json.
-      - name: NuGet sources (nuget.org) and the WPF-NT SDK
-        env:
-          WPFNT: ${{ steps.dep.outputs.version }}
-        run: |
-          cat > NuGet.config <<'EOF'
-          <?xml version="1.0" encoding="utf-8"?>
-          <configuration>
-            <packageSources>
-              <clear />
-              <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
-            </packageSources>
-          </configuration>
-          EOF
-          sed -i "s/\"IceTeaGroup\.WPF-NT\": \"[^\"]*\"/\"IceTeaGroup.WPF-NT\": \"$WPFNT\"/" global.json
-          grep -q "\"IceTeaGroup.WPF-NT\": \"$WPFNT\"" global.json || { echo "::error::global.json names no IceTeaGroup.WPF-NT SDK"; exit 1; }
-
       - name: Pack IceTeaGroup.WPF-NT.PdfViewer
         env:
           WPFNT: ${{ steps.dep.outputs.version }}
         run: |
-          dotnet pack src/WpfNt.PdfViewer -c Release -nologo -o artifacts/packages -p:Version="$VERSION"
+          dotnet pack src/WpfNt.PdfViewer -c Release -nologo -o artifacts/packages -p:Version="$VERSION" -p:WpfNtVersion="$WPFNT"
           ls -l artifacts/packages
           {
             echo "### IceTeaGroup.WPF-NT.PdfViewer $VERSION"

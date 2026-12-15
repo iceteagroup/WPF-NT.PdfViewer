@@ -1,10 +1,10 @@
 <!-- Copyright (c) Ice Tea Group LLC. Licensed under the MIT license. -->
-<Project Sdk="IceTeaGroup.WPF-NT">
+<Project Sdk="Microsoft.NET.Sdk">
   <!--
     The PDF viewer demo on Android: the desktop demo's App.xaml and MainWindow.xaml (../PdfViewerDemo) hosted by a
     WpfNtActivity of WPF NT's Android backend, with the PDFium build for Android (core/build/PdfViewer.Pdfium.targets). Opens
     the bundled sample; the toolbar's Open button picks other files. Build and install (android workload, Android SDK,
-    and a WPF-NT package with the Android backend, packed by eng/WPF-NT/pack-sdk.sh with the android option):
+    the IceTeaGroup.WPF-NT package from nuget.org has the Android backend):
       dotnet build samples/PdfViewerDemo.Android -p:AndroidSdkDirectory=<sdk>
       adb install -r samples/PdfViewerDemo.Android/bin/Debug/net10.0-android/org.wpfnt.pdfviewer-Signed.apk
   -->
@@ -37,6 +37,8 @@
     <Using Remove="Android.Widget" />
   </ItemGroup>
   <ItemGroup>
+    <!-- WPF NT: the IceTeaGroup.WPF-NT package from nuget.org (WpfNtVersion, Directory.Build.props). -->
+    <PackageReference Include="IceTeaGroup.WPF-NT" Version="$(WpfNtVersion)" />
     <ProjectReference Include="../../src/WpfNt.PdfViewer/WpfNt.PdfViewer.csproj" />
   </ItemGroup>
   <!-- The desktop demo's application and window. -->

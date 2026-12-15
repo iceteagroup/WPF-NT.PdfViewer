@@ -135,17 +135,13 @@ PdfPage.GetText, PdfPage.AddMarkup, PdfPage.Redact, PdfDocument.Save...
 
 ## Building
 
-The library and the demo use the WPF-NT project SDK (version in global.json). NuGet.config takes it from the
-local feed of a WPF NT checkout next to this one (../wpf-nt/artifacts/packages, written by
-eng/WPF-NT/make-prebuilt.sh and eng/WPF-NT/pack-sdk.sh); to use a release from nuget.org
-instead, add `IceTeaGroup.WPF-NT` to the nuget.org mapping in NuGet.config.
+The library and the demos reference the IceTeaGroup.WPF-NT package from nuget.org (`WpfNtVersion` in
+Directory.Build.props, default the newest; NuGet.config has nuget.org only).
 
 The packages are published under the IceTeaGroup.* prefix on nuget.org: this control is IceTeaGroup.WPF-NT.PdfViewer
-(formerly WpfNt.PdfViewer), and the WPF-NT SDK is IceTeaGroup.WPF-NT (formerly WPF-NT; Sdk="IceTeaGroup.WPF-NT").
+(formerly WpfNt.PdfViewer), and WPF NT is IceTeaGroup.WPF-NT (formerly WPF-NT).
 
 ```bash
-git clone https://github.com/iceteagroup/wpf-nt
-(cd wpf-nt && eng/WPF-NT/make-prebuilt.sh /tmp/prebuilt-x64 && eng/WPF-NT/pack-sdk.sh --x64 /tmp/prebuilt-x64)
 git clone --recursive https://github.com/iceteagroup/WPF-NT.PdfViewer
 cd WPF-NT.PdfViewer
 dotnet test core/tests/PdfViewer.Tests   # the engine and the view controller (34 tests)
@@ -167,15 +163,8 @@ must not get the Linux one); in iOS applications its build files embed the PDFiu
 
 WPF-NT.PdfViewer.Mobile.slnx holds the Android and iOS demos (samples/PdfViewerDemo.Android,
 samples/PdfViewerDemo.iOS): the desktop demo's App.xaml and MainWindow.xaml hosted by WPF NT's Android and iOS
-backends, opening a copy of the bundled sample. They need an IceTeaGroup.WPF-NT package with those backends, and with the arm64
-build of WPF NT for phones (arm64 RIDs take it; a package without it falls back to the x64 build, which is what the
-emulator run below used):
-
-```bash
-eng/WPF-NT/make-prebuilt.sh /tmp/prebuilt-x64
-WPFNT_PLATFORM=arm64 eng/WPF-NT/make-prebuilt.sh /tmp/prebuilt-arm64
-eng/WPF-NT/pack-sdk.sh --x64 /tmp/prebuilt-x64 --arm64 /tmp/prebuilt-arm64 --android --ios-ref   # android workload, ANDROID_SDK_ROOT
-```
+backends, opening a copy of the bundled sample. The IceTeaGroup.WPF-NT package from nuget.org has those backends and the arm64
+build of WPF NT for phones (arm64 RIDs take it).
 
 ```bash
 dotnet workload install android

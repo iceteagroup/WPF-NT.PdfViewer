@@ -9,6 +9,8 @@
     <RepoRoot>$(MSBuildThisFileDirectory)</RepoRoot>
     <!-- The engine: the core/ submodule (PdfViewer-NT.Core). -->
     <PdfViewerCoreRoot>$(MSBuildThisFileDirectory)core/</PdfViewerCoreRoot>
+    <!-- The IceTeaGroup.WPF-NT package from nuget.org: not pinned, the newest (prereleases included). -->
+    <WpfNtVersion Condition="'$(WpfNtVersion)' == ''">*-*</WpfNtVersion>
     <Version>1.0.0-preview.1</Version>
     <Authors>Gianluca Pivato, Ice Tea Group</Authors>
     <Company>Ice Tea Group LLC</Company>

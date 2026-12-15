@@ -33,12 +33,14 @@ fi
 demo="$(find "$root/samples/PdfViewerDemo/bin/Debug" -name PdfViewerDemo.dll | head -1)"
 bin="$(dirname "$demo")"
 
-# The IceTeaGroup.WPF-NT package the demo was restored with (its version in global.json).
-wpfnt_version="$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["msbuild-sdks"]["IceTeaGroup.WPF-NT"])' "$root/global.json")"
-wpfnt="${NUGET_PACKAGES:-$HOME/.nuget/packages}/iceteagroup.wpf-nt/$wpfnt_version"
+# The IceTeaGroup.WPF-NT package the demo was restored with (its folder in the demo's restore).
+wpfnt="$(python3 -c 'import json, os, sys
+assets = json.load(open(sys.argv[1]))
+folder = next(iter(assets["packageFolders"]))
+print(next(os.path.join(folder, v["path"]) for k, v in assets["libraries"].items() if k.lower().startswith("iceteagroup.wpf-nt/")))' "$root/samples/PdfViewerDemo/obj/project.assets.json")"
 ios_backend="$wpfnt/backends/ios/WpfNt.Platform.iOS.dll"
 if [ ! -f "$ios_backend" ]; then
-  echo "ios-compile-check: $ios_backend is missing: the WPF-NT package has no iOS backend (pack-sdk.sh with the ios-ref or ios-dll option)" >&2
+  echo "ios-compile-check: $ios_backend is missing: the IceTeaGroup.WPF-NT package has no iOS backend" >&2
   exit 1
 fi
 

@@ -1,5 +1,5 @@
 <!-- Copyright (c) Ice Tea Group LLC. Licensed under the MIT license. -->
-<Project Sdk="IceTeaGroup.WPF-NT">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <!--
     The PDF viewer control of WPF NT: PdfViewer (toolbar, sidebar with thumbnails, outline, attachments and comments,
@@ -8,6 +8,8 @@
   -->
   <PropertyGroup>
     <OutputType>Library</OutputType>
+    <!-- The package compiles the XAML of a library too (PdfViewer.xaml). -->
+    <WpfNtXaml>true</WpfNtXaml>
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>WpfNt.PdfViewer</RootNamespace>
     <ImplicitUsings>disable</ImplicitUsings>
@@ -16,6 +18,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!--
+      WPF NT: the IceTeaGroup.WPF-NT package from nuget.org (WpfNtVersion, Directory.Build.props). It is no dependency
+      of this package (WpfNt.PdfViewer.nuspec): applications reference their own.
+    -->
+    <PackageReference Include="IceTeaGroup.WPF-NT" Version="$(WpfNtVersion)" PrivateAssets="all" />
     <!-- The engine, from the core/ submodule; the package carries PdfViewer.Core.dll. -->
     <ProjectReference Include="$(PdfViewerCoreRoot)src/PdfViewer.Core/PdfViewer.Core.csproj" />
   </ItemGroup>

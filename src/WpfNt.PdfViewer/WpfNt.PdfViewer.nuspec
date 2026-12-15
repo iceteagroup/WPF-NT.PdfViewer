@@ -3,7 +3,7 @@
 <!--
   The IceTeaGroup.WPF-NT.PdfViewer package: the control and the engine (PdfViewer.Core.dll, from the core/ submodule).
   `dotnet pack` builds the project and fills the tokens from the project (WpfNt.PdfViewer.csproj, NuspecProperties).
-  WPF NT itself comes from the application's SDK (Sdk="IceTeaGroup.WPF-NT"), not from a dependency.
+  WPF NT itself comes from the application's own IceTeaGroup.WPF-NT reference, not from a dependency.
   A dependency group per platform gives each application the PDFium build of its platform: an Android application must
   not get bblanchon.PDFium.Linux (Android's runtime identifiers fall back to Linux ones), and the iOS framework is
   embedded by buildTransitive/IceTeaGroup.WPF-NT.PdfViewer.targets (core/build/PdfViewer.Pdfium.iOS.targets).

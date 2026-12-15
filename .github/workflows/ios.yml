@@ -6,8 +6,7 @@ name: iOS
 # embeds the PDFium framework, that it starts and keeps running, and uploads screenshots and its log.
 #
 # Runs only when started by hand (Actions > iOS > Run workflow): macOS minutes cost 10x Linux minutes on private
-# repositories. It checks out the WPF NT sources (wpf-nt of the same owner, public) to pack the WPF-NT SDK with its
-# iOS backend.
+# repositories. WPF NT is the IceTeaGroup.WPF-NT package from nuget.org.
 on:
   workflow_dispatch:
 
@@ -22,25 +21,10 @@ jobs:
           path: WPF-NT.PdfViewer
           submodules: true
 
-      - uses: actions/checkout@v4
-        with:
-          repository: ${{ github.repository_owner }}/wpf-nt
-          path: wpf-nt
-
+      # The demo builds with the IceTeaGroup.WPF-NT package from nuget.org (its iOS backend and arm64 build included).
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
-
-      # The IceTeaGroup.WPF-NT package the demo builds with (global.json: 0.1.0-dev, from ../wpf-nt/artifacts/packages), with the iOS
-      # backend compiled against the iOS reference assembly (as WPF NT's own package CI does).
-      - name: Pack WPF-NT
-        timeout-minutes: 45
-        working-directory: wpf-nt
-        run: |
-          eng/WPF-NT/make-prebuilt.sh "$RUNNER_TEMP/prebuilt-x64"
-          # The simulator build (iossimulator-arm64) uses the arm64 build of the WPF NT assemblies.
-          WPFNT_PLATFORM=arm64 eng/WPF-NT/make-prebuilt.sh "$RUNNER_TEMP/prebuilt-arm64"
-          eng/WPF-NT/pack-sdk.sh --x64 "$RUNNER_TEMP/prebuilt-x64" --arm64 "$RUNNER_TEMP/prebuilt-arm64" --ios-ref
 
       # As winforms-nt's iOS workflow: the ios workload of the workload set 10.0.401 (Microsoft.iOS 26.5) and Xcode 26.5.
       - name: Select Xcode
