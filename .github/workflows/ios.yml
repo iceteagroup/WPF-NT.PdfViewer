@@ -6,9 +6,8 @@ name: iOS
 # embeds the PDFium framework, that it starts and keeps running, and uploads screenshots and its log.
 #
 # Runs only when started by hand (Actions > iOS > Run workflow): macOS minutes cost 10x Linux minutes on private
-# repositories. It needs the WPF NT sources (wpf-nt of the same owner, a private repository) to pack the WPF-NT SDK with its
-# iOS backend: add a repository secret SIBLING_REPOS_TOKEN, a fine-grained token with read access to the contents of
-# wpf-nt and PdfViewer-NT.Core.
+# repositories. It checks out the WPF NT sources (wpf-nt of the same owner, public) to pack the WPF-NT SDK with its
+# iOS backend.
 on:
   workflow_dispatch:
 
@@ -17,26 +16,15 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 60
     steps:
-      - name: Token
-        env:
-          TOKEN: ${{ secrets.SIBLING_REPOS_TOKEN }}
-        run: |
-          if [ -z "$TOKEN" ]; then
-            echo "::error::Add the repository secret SIBLING_REPOS_TOKEN (read access to ${{ github.repository_owner }}/wpf-nt and ${{ github.repository_owner }}/PdfViewer-NT.Core)"
-            exit 1
-          fi
-
-      # With the core/ submodule (PdfViewer-NT.Core, private for now: the token reads it).
+      # With the core/ submodule (PdfViewer-NT.Core).
       - uses: actions/checkout@v4
         with:
           path: WPF-NT.PdfViewer
           submodules: true
-          token: ${{ secrets.SIBLING_REPOS_TOKEN }}
 
       - uses: actions/checkout@v4
         with:
           repository: ${{ github.repository_owner }}/wpf-nt
-          token: ${{ secrets.SIBLING_REPOS_TOKEN }}
           path: wpf-nt
 
       - uses: actions/setup-dotnet@v4

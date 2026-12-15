@@ -137,7 +137,8 @@ PdfPage.GetText, PdfPage.AddMarkup, PdfPage.Redact, PdfDocument.Save...
 
 The library and the demo use the WPF-NT project SDK (version in global.json). NuGet.config takes it from the
 local feed of a WPF NT checkout next to this one (../wpf-nt/artifacts/packages, written by
-eng/WPF-NT/make-prebuilt.sh and eng/WPF-NT/pack-sdk.sh); a published version from GitHub Packages works too.
+eng/WPF-NT/make-prebuilt.sh and eng/WPF-NT/pack-sdk.sh); to use a release from nuget.org
+instead, add `WPF-NT` to the nuget.org mapping in NuGet.config.
 
 ```bash
 git clone https://github.com/iceteagroup/wpf-nt
@@ -184,8 +185,7 @@ tools/ios-compile-check.sh                                                  # an
 
 .github/workflows/ios.yml (started by hand: Actions > iOS > Run workflow) packs WPF-NT on a macOS runner, builds the iOS
 demo, checks that the app embeds the PDFium framework, runs it on an iPhone simulator and uploads screenshots and its
-log. It reads iceteagroup/WPF-NT and the core/ submodule (private): add a repository secret SIBLING\_REPOS\_TOKEN with
-read access to the contents of iceteagroup/WPF-NT and iceteagroup/PdfViewer-NT.Core.
+log. It checks out iceteagroup/WPF-NT and the core/ submodule, both public: no token or secret is needed.
 
 The demos reference the projects, not the package: core/build/PdfViewer.Pdfium.targets (imported by
 Directory.Build.targets) gives them the PDFium build of their platform. Applications using the package need nothing.

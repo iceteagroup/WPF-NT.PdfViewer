@@ -1,0 +1,152 @@
+# Copyright (c) Ice Tea Group LLC.
+# Licensed under the MIT license.
+#
+# Publish: packs WpfNt.PdfViewer (src/WpfNt.PdfViewer, WpfNt.PdfViewer.nuspec) and pushes it to nuget.org with trusted
+# publishing: no API key, the NuGet/login action trades the run's OIDC token for a short-lived key. nuget.org's trusted
+# publishing policy for this repository names this workflow file (publish.yml) and the environment "nuget"; the
+# repository variable NUGET_USER is the nuget.org account that owns the policy. Every NT repository publishes to
+# nuget.org from a publish.yml of this shape.
+#
+# The build uses the WPF-NT project SDK from nuget.org: the wpf-nt-version input, else the newest WPF-NT on nuget.org,
+# prereleases and unlisted versions included, written into global.json for the run (the committed 0.1.0-dev is a local
+# build). WPF-NT is not a dependency of the package: applications get it from their own SDK.
+# The core/ submodule (PdfViewer-NT.Core) is public: the checkout needs no token.
+#
+# Runs only by hand (Actions > Publish > Run workflow); nothing starts it on a push. "Pack only" builds and uploads the
+# package as an artifact without pushing it.
+name: Publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Package version (e.g. 1.0.0 or 1.0.0-preview.2)
+        type: string
+        required: true
+      wpf-nt-version:
+        description: WPF-NT SDK version to build with (empty for the newest on nuget.org)
+        type: string
+        default: ''
+      pack-only:
+        description: Pack only (upload the package as an artifact, push nothing)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+env:
+  DOTNET_NOLOGO: 1
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+
+jobs:
+  pack:
+    name: Pack
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Check the version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::version must be SemVer (e.g. 1.0.0 or 1.0.0-preview.2)"; exit 1
+          fi
+
+      - name: WPF-NT version
+        id: dep
+        env:
+          REQUESTED: ${{ inputs.wpf-nt-version }}
+        run: |
+          versions="$(curl -fsS https://api.nuget.org/v3-flatcontainer/wpf-nt/index.json | python3 -c 'import json, sys
+          def key(v):
+              core, _, pre = v.partition("-")
+              ids = [(0, int(x), "") if x.isdigit() else (1, 0, x) for x in pre.split(".")] if pre else []
+              return ([int(x) for x in core.split(".")], 0 if pre else 1, ids)
+          print("\n".join(sorted(json.load(sys.stdin)["versions"], key=key)))')"
+          version="${REQUESTED:-$(echo "$versions" | tail -1)}"
+          if ! echo "$versions" | grep -qixF "$version"; then
+            echo "::error::nuget.org has no WPF-NT $version"; exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "WPF-NT $version"
+
+      # nuget.org only (NuGet.config's local source is the sibling checkout of local development, absent here), and the
+      # WPF-NT SDK version of this run in global.json.
+      - name: NuGet sources (nuget.org) and the WPF-NT SDK
+        env:
+          WPFNT: ${{ steps.dep.outputs.version }}
+        run: |
+          cat > NuGet.config <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <configuration>
+            <packageSources>
+              <clear />
+              <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
+            </packageSources>
+          </configuration>
+          EOF
+          sed -i "s/\"WPF-NT\": \"[^\"]*\"/\"WPF-NT\": \"$WPFNT\"/" global.json
+          grep -q "\"WPF-NT\": \"$WPFNT\"" global.json || { echo "::error::global.json names no WPF-NT SDK"; exit 1; }
+
+      - name: Pack WpfNt.PdfViewer
+        env:
+          VERSION: ${{ inputs.version }}
+          WPFNT: ${{ steps.dep.outputs.version }}
+        run: |
+          dotnet pack src/WpfNt.PdfViewer -c Release -nologo -o artifacts/packages -p:Version="$VERSION"
+          ls -l artifacts/packages
+          {
+            echo "### WpfNt.PdfViewer $VERSION"
+            echo "Built with the WPF-NT SDK $WPFNT from $GITHUB_SHA."
+            ls artifacts/packages | sed 's/^/- /'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: artifacts/packages/*.nupkg
+          retention-days: 14
+
+  push:
+    name: Push to nuget.org
+    needs: pack
+    if: ${{ !inputs.pack-only }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: nuget
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: packages
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: nuget.org login (trusted publishing)
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_USER }}
+
+      - name: Push
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: dotnet nuget push "packages/*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
