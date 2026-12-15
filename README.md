@@ -167,7 +167,7 @@ must not get the Linux one); in iOS applications its build files embed the PDFiu
 
 WPF-NT.PdfViewer.Mobile.slnx holds the Android and iOS demos (samples/PdfViewerDemo.Android,
 samples/PdfViewerDemo.iOS): the desktop demo's App.xaml and MainWindow.xaml hosted by WPF NT's Android and iOS
-backends, opening a copy of the bundled sample. They need a WPF-NT package with those backends, and with the arm64
+backends, opening a copy of the bundled sample. They need an IceTeaGroup.WPF-NT package with those backends, and with the arm64
 build of WPF NT for phones (arm64 RIDs take it; a package without it falls back to the x64 build, which is what the
 emulator run below used):
 
