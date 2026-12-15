@@ -31,7 +31,7 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
-      # The WPF-NT package the demo builds with (global.json: 0.1.0-dev, from ../wpf-nt/artifacts/packages), with the iOS
+      # The IceTeaGroup.WPF-NT package the demo builds with (global.json: 0.1.0-dev, from ../wpf-nt/artifacts/packages), with the iOS
       # backend compiled against the iOS reference assembly (as WPF NT's own package CI does).
       - name: Pack WPF-NT
         timeout-minutes: 45

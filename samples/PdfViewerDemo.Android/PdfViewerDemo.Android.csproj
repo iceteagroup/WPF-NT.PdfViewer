@@ -1,5 +1,5 @@
 <!-- Copyright (c) Ice Tea Group LLC. Licensed under the MIT license. -->
-<Project Sdk="WPF-NT">
+<Project Sdk="IceTeaGroup.WPF-NT">
   <!--
     The PDF viewer demo on Android: the desktop demo's App.xaml and MainWindow.xaml (../PdfViewerDemo) hosted by a
     WpfNtActivity of WPF NT's Android backend, with the PDFium build for Android (core/build/PdfViewer.Pdfium.targets). Opens

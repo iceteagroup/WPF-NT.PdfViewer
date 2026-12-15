@@ -1,5 +1,5 @@
 <!-- Copyright (c) Ice Tea Group LLC. Licensed under the MIT license. -->
-<Project Sdk="WPF-NT">
+<Project Sdk="IceTeaGroup.WPF-NT">
   <!--
     The PDF viewer demo on iOS and iPadOS: the desktop demo's App.xaml and MainWindow.xaml (../PdfViewerDemo) hosted by a
     WpfNtAppDelegate of WPF NT's iOS backend, with the PDFium framework for iOS (core/build/PdfViewer.Pdfium.targets). Opens

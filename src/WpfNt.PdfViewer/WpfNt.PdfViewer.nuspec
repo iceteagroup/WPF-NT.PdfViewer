@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Copyright (c) Ice Tea Group LLC. Licensed under the MIT license. -->
 <!--
-  The WpfNt.PdfViewer package: the control and the engine (PdfViewer.Core.dll, from the core/ submodule).
+  The IceTeaGroup.WPF-NT.PdfViewer package: the control and the engine (PdfViewer.Core.dll, from the core/ submodule).
   `dotnet pack` builds the project and fills the tokens from the project (WpfNt.PdfViewer.csproj, NuspecProperties).
-  WPF NT itself comes from the application's SDK (Sdk="WPF-NT"), not from a dependency.
+  WPF NT itself comes from the application's SDK (Sdk="IceTeaGroup.WPF-NT"), not from a dependency.
   A dependency group per platform gives each application the PDFium build of its platform: an Android application must
   not get bblanchon.PDFium.Linux (Android's runtime identifiers fall back to Linux ones), and the iOS framework is
-  embedded by buildTransitive/WpfNt.PdfViewer.targets (core/build/PdfViewer.Pdfium.iOS.targets).
+  embedded by buildTransitive/IceTeaGroup.WPF-NT.PdfViewer.targets (core/build/PdfViewer.Pdfium.iOS.targets).
 -->
 <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
   <metadata minClientVersion="5.0">
-    <id>WpfNt.PdfViewer</id>
+    <id>IceTeaGroup.WPF-NT.PdfViewer</id>
     <version>$version$</version>
-    <title>WpfNt.PdfViewer</title>
+    <title>IceTeaGroup.WPF-NT.PdfViewer</title>
     <authors>$authors$</authors>
     <description>$description$</description>
     <copyright>$copyright$</copyright>
@@ -34,7 +34,7 @@
         <dependency id="bblanchon.PDFium.Android" version="$pdfium$" exclude="Build,BuildTransitive,Analyzers" />
       </group>
       <group targetFramework="net10.0-ios26.0">
-        <!-- Restored only: buildTransitive/WpfNt.PdfViewer.targets embeds the framework of the RID. -->
+        <!-- Restored only: buildTransitive/IceTeaGroup.WPF-NT.PdfViewer.targets embeds the framework of the RID. -->
         <dependency id="bblanchon.PDFium.iOS" version="$pdfium$" exclude="All" />
       </group>
     </dependencies>
@@ -48,9 +48,9 @@
     <file src="bin/$config$/net10.0/WpfNt.PdfViewer.xml" target="lib/net10.0" />
     <file src="bin/$config$/net10.0/PdfViewer.Core.dll" target="lib/net10.0" />
     <file src="bin/$config$/net10.0/PdfViewer.Core.xml" target="lib/net10.0" />
-    <file src="../../core/build/PdfViewer.Pdfium.props" target="buildTransitive/WpfNt.PdfViewer.props" />
-    <file src="../../core/build/PdfViewer.Pdfium.iOS.targets" target="buildTransitive/WpfNt.PdfViewer.targets" />
-    <file src="../../core/build/PdfViewer.Pdfium.props" target="build/WpfNt.PdfViewer.props" />
-    <file src="../../core/build/PdfViewer.Pdfium.iOS.targets" target="build/WpfNt.PdfViewer.targets" />
+    <file src="../../core/build/PdfViewer.Pdfium.props" target="buildTransitive/IceTeaGroup.WPF-NT.PdfViewer.props" />
+    <file src="../../core/build/PdfViewer.Pdfium.iOS.targets" target="buildTransitive/IceTeaGroup.WPF-NT.PdfViewer.targets" />
+    <file src="../../core/build/PdfViewer.Pdfium.props" target="build/IceTeaGroup.WPF-NT.PdfViewer.props" />
+    <file src="../../core/build/PdfViewer.Pdfium.iOS.targets" target="build/IceTeaGroup.WPF-NT.PdfViewer.targets" />
   </files>
 </package>

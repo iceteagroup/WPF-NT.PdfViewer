@@ -138,7 +138,10 @@ PdfPage.GetText, PdfPage.AddMarkup, PdfPage.Redact, PdfDocument.Save...
 The library and the demo use the WPF-NT project SDK (version in global.json). NuGet.config takes it from the
 local feed of a WPF NT checkout next to this one (../wpf-nt/artifacts/packages, written by
 eng/WPF-NT/make-prebuilt.sh and eng/WPF-NT/pack-sdk.sh); to use a release from nuget.org
-instead, add `WPF-NT` to the nuget.org mapping in NuGet.config.
+instead, add `IceTeaGroup.WPF-NT` to the nuget.org mapping in NuGet.config.
+
+The packages are published under the IceTeaGroup.* prefix on nuget.org: this control is IceTeaGroup.WPF-NT.PdfViewer
+(formerly WpfNt.PdfViewer), and the WPF-NT SDK is IceTeaGroup.WPF-NT (formerly WPF-NT; Sdk="IceTeaGroup.WPF-NT").
 
 ```bash
 git clone https://github.com/iceteagroup/wpf-nt
@@ -148,7 +151,7 @@ cd WPF-NT.PdfViewer
 dotnet test core/tests/PdfViewer.Tests   # the engine and the view controller (34 tests)
 tools/snapshot.sh                        # the demo, headless: drives the viewer, checks, writes PNGs
 dotnet run --project samples/PdfViewerDemo [file.pdf]
-dotnet pack src/WpfNt.PdfViewer -c Release   # the package (WpfNt.PdfViewer.nuspec)
+dotnet pack src/WpfNt.PdfViewer -c Release   # the package IceTeaGroup.WPF-NT.PdfViewer (WpfNt.PdfViewer.nuspec)
 ```
 
 The engine is the core/ submodule ([PdfViewer-NT.Core](https://github.com/iceteagroup/PdfViewer-NT.Core)): clone with --recursive, or run

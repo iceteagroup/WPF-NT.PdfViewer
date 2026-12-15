@@ -1,5 +1,5 @@
 <!-- Copyright (c) Ice Tea Group LLC. Licensed under the MIT license. -->
-<Project Sdk="WPF-NT">
+<Project Sdk="IceTeaGroup.WPF-NT">
 
   <!--
     The PDF viewer control of WPF NT: PdfViewer (toolbar, sidebar with thumbnails, outline, attachments and comments,

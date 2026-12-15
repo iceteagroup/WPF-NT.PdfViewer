@@ -33,9 +33,9 @@ fi
 demo="$(find "$root/samples/PdfViewerDemo/bin/Debug" -name PdfViewerDemo.dll | head -1)"
 bin="$(dirname "$demo")"
 
-# The WPF-NT package the demo was restored with (its version in global.json).
-wpfnt_version="$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["msbuild-sdks"]["WPF-NT"])' "$root/global.json")"
-wpfnt="${NUGET_PACKAGES:-$HOME/.nuget/packages}/wpf-nt/$wpfnt_version"
+# The IceTeaGroup.WPF-NT package the demo was restored with (its version in global.json).
+wpfnt_version="$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["msbuild-sdks"]["IceTeaGroup.WPF-NT"])' "$root/global.json")"
+wpfnt="${NUGET_PACKAGES:-$HOME/.nuget/packages}/iceteagroup.wpf-nt/$wpfnt_version"
 ios_backend="$wpfnt/backends/ios/WpfNt.Platform.iOS.dll"
 if [ ! -f "$ios_backend" ]; then
   echo "ios-compile-check: $ios_backend is missing: the WPF-NT package has no iOS backend (pack-sdk.sh with the ios-ref or ios-dll option)" >&2

@@ -25,7 +25,7 @@ Everything is in the package, including the PDFium native library for each platf
 ## Get started
 
 ```shell
-dotnet add package WpfNt.PdfViewer
+dotnet add package IceTeaGroup.WPF-NT.PdfViewer
 ```
 
 ```xml

@@ -1,13 +1,13 @@
 # Copyright (c) Ice Tea Group LLC.
 # Licensed under the MIT license.
 #
-# Publish: packs WpfNt.PdfViewer (src/WpfNt.PdfViewer, WpfNt.PdfViewer.nuspec) and pushes it to nuget.org with trusted
+# Publish: packs IceTeaGroup.WPF-NT.PdfViewer (src/WpfNt.PdfViewer, WpfNt.PdfViewer.nuspec) and pushes it to nuget.org with trusted
 # publishing: no API key, the NuGet/login action trades the run's OIDC token for a short-lived key. nuget.org's trusted
 # publishing policy for this repository names this workflow file (publish.yml) and the environment "nuget"; the
 # repository variable NUGET_USER is the nuget.org account that owns the policy. Every NT repository publishes to
 # nuget.org from a publish.yml of this shape.
 #
-# The build uses the WPF-NT project SDK from nuget.org: the wpf-nt-version input, else the newest WPF-NT on nuget.org,
+# The build uses the IceTeaGroup.WPF-NT project SDK from nuget.org: the wpf-nt-version input, else the newest IceTeaGroup.WPF-NT on nuget.org,
 # prereleases and unlisted versions included, written into global.json for the run (the committed 0.1.0-dev is a local
 # build). WPF-NT is not a dependency of the package: applications get it from their own SDK.
 # The core/ submodule (PdfViewer-NT.Core) is public: the checkout needs no token.
@@ -76,7 +76,7 @@ jobs:
         env:
           REQUESTED: ${{ inputs.wpf-nt-version }}
         run: |
-          versions="$(curl -fsS https://api.nuget.org/v3-flatcontainer/wpf-nt/index.json | python3 -c 'import json, sys
+          versions="$(curl -fsS https://api.nuget.org/v3-flatcontainer/iceteagroup.wpf-nt/index.json | python3 -c 'import json, sys
           def key(v):
               core, _, pre = v.partition("-")
               ids = [(0, int(x), "") if x.isdigit() else (1, 0, x) for x in pre.split(".")] if pre else []
@@ -84,7 +84,7 @@ jobs:
           print("\n".join(sorted(json.load(sys.stdin)["versions"], key=key)))')"
           version="${REQUESTED:-$(echo "$versions" | tail -1)}"
           if ! echo "$versions" | grep -qixF "$version"; then
-            echo "::error::nuget.org has no WPF-NT $version"; exit 1
+            echo "::error::nuget.org has no IceTeaGroup.WPF-NT $version"; exit 1
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "WPF-NT $version"
@@ -104,18 +104,18 @@ jobs:
             </packageSources>
           </configuration>
           EOF
-          sed -i "s/\"WPF-NT\": \"[^\"]*\"/\"WPF-NT\": \"$WPFNT\"/" global.json
-          grep -q "\"WPF-NT\": \"$WPFNT\"" global.json || { echo "::error::global.json names no WPF-NT SDK"; exit 1; }
+          sed -i "s/\"IceTeaGroup\.WPF-NT\": \"[^\"]*\"/\"IceTeaGroup.WPF-NT\": \"$WPFNT\"/" global.json
+          grep -q "\"IceTeaGroup.WPF-NT\": \"$WPFNT\"" global.json || { echo "::error::global.json names no IceTeaGroup.WPF-NT SDK"; exit 1; }
 
-      - name: Pack WpfNt.PdfViewer
+      - name: Pack IceTeaGroup.WPF-NT.PdfViewer
         env:
           WPFNT: ${{ steps.dep.outputs.version }}
         run: |
           dotnet pack src/WpfNt.PdfViewer -c Release -nologo -o artifacts/packages -p:Version="$VERSION"
           ls -l artifacts/packages
           {
-            echo "### WpfNt.PdfViewer $VERSION"
-            echo "Built with the WPF-NT SDK $WPFNT from $GITHUB_SHA."
+            echo "### IceTeaGroup.WPF-NT.PdfViewer $VERSION"
+            echo "Built with the IceTeaGroup.WPF-NT SDK $WPFNT from $GITHUB_SHA."
             ls artifacts/packages | sed 's/^/- /'
           } >> "$GITHUB_STEP_SUMMARY"
 
