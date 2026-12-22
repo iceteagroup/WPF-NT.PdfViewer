@@ -182,7 +182,7 @@ log. It checks out iceteagroup/WPF-NT and the core/ submodule, both public: no t
 The demos reference the projects, not the package: core/build/PdfViewer.Pdfium.targets (imported by
 Directory.Build.targets) gives them the PDFium build of their platform. Applications using the package need nothing.
 
-WPF-NT.PdfViewer.slnx holds the library, the engine and its tests (from core/) and the demo: open it in Visual Studio (17.13 or later) or Rider, or dotnet build WPF-NT.PdfViewer.slnx / dotnet test WPF-NT.PdfViewer.slnx.
+WPF-NT.PdfViewer.slnx holds the library, the engine and its tests (from core/) and the demo: open it in Visual Studio 2026 or later or Rider, or dotnet build WPF-NT.PdfViewer.slnx / dotnet test WPF-NT.PdfViewer.slnx.
 
 ## Layout
 
