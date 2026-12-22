@@ -206,15 +206,15 @@ on an Android 14 emulator (x86_64, software emulation): pages rendered sharp, a 
 keyboard and scrolls the field above it, typed text and Backspace reach the field, a finger draws with the ink tool.
 Not yet run on a phone. iOS: the demo's code is type-checked against the iOS reference assembly and WPF NT's iOS backend, and the PDFium
 frameworks were checked (dynamic libraries for the device and both simulators, every function the engine binds, the
-install name the engine loads); the app has not been built on macOS yet (.github/workflows/ios.yml does it, once its token secret is set). Not yet
+install name the engine loads); the app has not been built on macOS yet (.github/workflows/ios.yml does it, started by hand). Not yet
 run on a real desktop display.
 Touch, pinch, the on-screen keyboard and the dialogs are written but untested. Printing builds the job, but WPF NT's
 System.Printing does not print yet. Digital (certificate) signatures are planned, not done: see
 [EDITING.md](https://github.com/iceteagroup/PdfViewer-NT.Core/blob/main/docs/EDITING.md).
 
 WPF NT issues worked around here: GridView column headers fail off Windows (the attachments panel uses a ListBox), and the
-space bar raises no TextInput (the view types the space into form fields itself). Off Windows WPF NT has no
-MessageBox or file dialogs, so the viewer has its own.
+space bar raises no TextInput (the view types the space into form fields itself). The viewer has its own
+message and file dialogs.
 
 ## Code of conduct
 
@@ -224,7 +224,7 @@ This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md).
 
 | Project | What it is | Website | Source |
 |---|---|---|---|
-| SystemDrawing-NT | System.Drawing, fully managed: the drawing engine under the other three | [system-drawing.org](https://system-drawing.org) | [iceteagrouplab/System.Drawing.Managed](https://github.com/iceteagrouplab/System.Drawing.Managed) |
+| SystemDrawing-NT | System.Drawing, fully managed: the drawing engine under the other three | [systemdrawing-nt.org](https://systemdrawing-nt.org) | [iceteagroup/System.Drawing.Managed](https://github.com/iceteagroup/System.Drawing.Managed) |
 | WinForms-NT | Windows Forms on every platform | [winforms-nt.org](https://winforms-nt.org) | [iceteagroup/WinForms-NT](https://github.com/iceteagroup/WinForms-NT) |
 | WPF-NT | WPF on every platform | [wpf-nt.org](https://wpf-nt.org) | [iceteagroup/WPF-NT](https://github.com/iceteagroup/WPF-NT) |
 | MAUI-NT | .NET MAUI on every platform, every control drawn | [maui-nt.org](https://maui-nt.org) | [iceteagroup/MAUI-NT](https://github.com/iceteagroup/MAUI-NT) |
