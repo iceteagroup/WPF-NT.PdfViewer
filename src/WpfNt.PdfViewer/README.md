@@ -1,3 +1,5 @@
+[![WPF-NT.PdfViewer: PDF in your WPF app. View, sign, redact. Built on PDFium.](https://raw.githubusercontent.com/iceteagroup/WPF-NT.PdfViewer/main/docs/images/banner/banner-dark.svg)](https://wpf-nt.org)
+
 # WpfNt.PdfViewer
 
 **A modern PDF viewer and editor control for [WPF-NT](https://wpf-nt.org): one WPF control for Windows, Linux, macOS,
