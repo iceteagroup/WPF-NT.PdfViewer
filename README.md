@@ -154,6 +154,11 @@ dotnet run --project samples/PdfViewerDemo [file.pdf]
 dotnet pack src/WpfNt.PdfViewer -c Release   # the package IceTeaGroup.WPF-NT.PdfViewer (WpfNt.PdfViewer.nuspec)
 ```
 
+A release needs passing tests: run `tools/test-release.sh` on Linux with everything committed and merge the record it writes
+(`tools/release-tests.txt`) with the pull request. The Publish workflow looks for the record of exactly this source and runs no
+tests itself, so any later change needs a new run. A manual run can go without in an emergency ("Publish without
+tests"); a tag can not. `--no-record` only runs the tests; `tools/release-tests.sh` lists them.
+
 The engine is the core/ submodule ([PdfViewer-NT.Core](https://github.com/iceteagroup/PdfViewer-NT.Core)): clone with --recursive, or run
 git submodule update --init in an existing checkout. To move to the latest engine: git submodule update --remote
 core, then commit core.
